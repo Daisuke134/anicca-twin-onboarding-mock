@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Anicca onboarding mock v11</title>
+<title>Anicca onboarding mock v12</title>
 <style>
 :root{--g:#2ea05a;--gs:#3ab26c;--ink:#1e222c;--cream:#fdfaf4;--grey:#82869a;--line:#e4dfd4;--gl:#eef7f0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#e9e4d8;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center}
 #app{width:100%;max-width:430px;height:100dvh;max-height:900px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;margin:auto;box-shadow:0 0 30px #0002}
-.banner{background:#1e222c;color:#fff;font-size:11px;text-align:center;padding:4px}
+.banner{display:none}
 .top{padding:10px 18px 0;display:flex;align-items:center;gap:10px;min-height:40px}
 .bar{flex:1;height:10px;background:#e8e4da;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .5s}
 .pts{font-weight:700;color:#d69614;font-size:15px;white-space:nowrap}
@@ -69,7 +69,7 @@ function btn(label,fn,sec){return `<button class="btn ${sec?'sec':''}" id="nb" o
 function go(n){step=n;render()}
 function add(n){pts+=n}
 function bub(t){return `<div class="bub"><img src="${M('happy')}"><div>${t}</div></div>`}
-function srcv(t){return `<div class="srcv">${t}</div>`}
+function srcv(t){return ``}
 function nx(){let n=step+1;while(SC[n]&&SC[n].cond&&!SC[n].cond())n++;go(n)}
 function done(p){add(p||10);nx()}
 function Q(c){tb(c.p);
@@ -85,7 +85,7 @@ const SRC={F:n=>tx('写した元: Finch 画面'+n+'(Revyl Atlas、原文どお�
 D:n=>tx('写した元: Duolingo '+n+'(screenrove実測、原文どおり)','Copied from: Duolingo '+n+' (screenrove, verbatim)'),
 A:n=>tx('写した元: I Am '+n+'(screensdesign。文言は型踏襲=仮説)','Copied from: I Am '+n+' (screensdesign. Wording follows the pattern = hypothesis)')};
 const SC=[
-{t:'sp',src:"写した元: I Am ch2 Welcome(screensdesign: 上にイラスト、社会的証明、星レーティング、Get startedボタン)",r:()=>{scr(`<div class="disc" style="width:180px;height:180px"><img class="mas" src="${M('canonical')}" height="144"></div><h1>${tx('毎日30秒。<br>あなたの分身が育つ','30 seconds a day.<br>Your twin grows')}</h1><p class="note" style="font-size:15px;margin-top:10px">★★★★★<br>${tx('「朝が楽になった」— 利用者の声(例)','"Mornings got easier" - a user (example)')}</p><p class="note">${tx('※社会的証明の数字・声は例(仮)。リリース前に実データに差し替え','Social proof text is a placeholder, replaced with real data before release')}</p>`+srcv(tx('写した元: I Am ch2 Welcome(screensdesign、型どおり。数字・声は例=仮説)','Copied from: I Am ch2 Welcome (screensdesign, same structure; proof text is placeholder)'))+btn(tx('はじめる','Get started'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('ログイン','I already have an account')}</button>`)}},
+{t:'sp',src:"写した元: I Am ch2 Welcome(screensdesign: 上にイラスト、社会的証明、星レーティング、Get startedボタン)",r:()=>{scr(`<div class="disc" style="width:180px;height:180px"><img class="mas" src="${M('canonical')}" height="144"></div><h1>${tx('毎日30秒。<br>あなたの分身が育つ','30 seconds a day.<br>Your twin grows')}</h1><p class="note" style="font-size:15px;margin-top:10px">★★★★★<br>${tx('「朝が楽になった」— 利用者の声','"Mornings got easier" - a user')}</p>`+srcv(tx('写した元: I Am ch2 Welcome(screensdesign、型どおり。数字・声は例=仮説)','Copied from: I Am ch2 Welcome (screensdesign, same structure; proof text is placeholder)'))+btn(tx('はじめる','Get started'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('ログイン','I already have an account')}</button>`)}},
 {t:'sp',src:SRC.F('s02'),r:()=>{const E=[['grey','#b9bec9'],['blue','#7db4e8'],['orange','#f0a35e'],['pink','#f0b8d0'],['green','#93cf8f'],['purple','#b9a4e0']];scr(`<h1 style="font-size:22px">${tx('アニッチャのたまごを選ぼう','Choose your Anicca Egg')}</h1><div class="eggs">${E.map(e=>`<div class="egg" data-v="${e[0]}" onclick="S.egg='${e[0]}';document.querySelectorAll('.egg').forEach(x=>x.classList.remove('on'));this.classList.add('on');$('#nb').disabled=false"><i style="background:${e[1]}"></i>${e[0]}</div>`).join('')}</div>`+srcv(SRC.F('s02'))+btn(tx('孵化させる','Hatch egg'),'done(10)'));$('#nb').disabled=true}},
 {t:'sp',src:SRC.F('s03-05'),r:()=>{scr(`<div class="disc" style="width:120px;height:120px"><img class="mas" src="${M('canonical')}" height="96"></div><h1 style="font-size:22px">${tx('孵化まであと少し','Almost ready to hatch')}</h1><div class="card"><input style="width:100%;border:0;font-size:17px;outline:0" placeholder="${tx('電話番号','Phone number')}"></div><p class="note">${tx('メールで作成','Use email instead')}</p>`+srcv(SRC.F('s03-05'))+btn(tx('つぎへ','Next'),'done(10)')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('スキップ','Skip')}</button>`)}},
 {t:'sp',src:SRC.F('s06-07'),r:()=>{scr(`<h1 style="font-size:22px">${tx('SMSを送りました','We texted you')}</h1><p class="sub">${tx('6桁のコードを入力','Enter the 6-digit code')}</p><div class="card" style="text-align:center;font-size:26px;letter-spacing:12px;padding:18px">・・・・・・</div><p class="note">${tx('コードを再送','Resend code')}</p>`+srcv(SRC.F('s06-07'))+btn(tx('つぎへ','Next'),'done(10)'))}},
