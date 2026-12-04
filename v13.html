@@ -1,0 +1,129 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anicca onboarding mock v12</title>
+<style>
+:root{--g:#2ea05a;--gs:#3ab26c;--ink:#1e222c;--cream:#fdfaf4;--grey:#82869a;--line:#e4dfd4;--gl:#eef7f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e9e4d8;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100dvh;max-height:900px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;margin:auto;box-shadow:0 0 30px #0002}
+.banner{display:none}
+.top{padding:10px 18px 0;display:flex;align-items:center;gap:10px;min-height:40px}
+.bar{flex:1;height:10px;background:#e8e4da;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .5s}
+.pts{font-weight:700;color:#d69614;font-size:15px;white-space:nowrap}
+.lang{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:3px 8px}
+#scr{flex:1;overflow-y:auto;padding:12px 20px 110px}
+.mas{display:block;margin:6px auto;object-fit:contain}
+.disc{border-radius:50%;background:var(--gs);display:flex;align-items:center;justify-content:center;margin:6px auto}
+h1{font-size:24px;line-height:1.35;text-align:center;margin:12px 0 6px;font-weight:600}
+.sub{text-align:center;color:var(--grey);font-size:14px;margin:0 0 14px}
+.btn{position:absolute;left:20px;right:20px;bottom:24px;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:17px;font-size:17px;width:calc(100% - 40px)}
+.btn.sec{background:#fff;color:var(--grey);border:1px solid var(--line)}
+.btn:disabled{opacity:.35}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--g);color:var(--g);background:#fff;border-radius:22px;padding:9px 16px;font-size:15px}
+.chip.on{background:var(--g);color:#fff}
+.bub{display:flex;gap:8px;margin:10px 0;align-items:flex-start}
+.bub img{width:34px;height:34px;border-radius:50%;background:var(--gs);object-fit:contain;flex:none}
+.bub div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:11px 14px;font-size:15.5px;line-height:1.5;max-width:82%}
+.me{display:flex;justify-content:flex-end;margin:10px 0}.me div{background:var(--gs);color:#fff;border-radius:18px;padding:10px 14px;font-size:15.5px;max-width:80%}
+.rew{border:2.5px solid var(--g);background:var(--gl);border-radius:20px;padding:16px;margin:14px 0}
+.rew small{color:var(--grey)}.rew p{font-size:17px;margin:6px 0 0}
+.star{position:absolute;color:#ffc43c;font-size:26px}
+.eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.egg{border:2.5px solid var(--line);background:#fff;border-radius:18px;padding:18px 6px;text-align:center;font-size:15px}
+.egg.on{border-color:var(--g);background:var(--gl)}
+.egg i{display:block;width:44px;height:56px;border-radius:50% 50% 46% 46%;margin:0 auto 8px}
+.theme{height:86px;border-radius:16px;margin:10px 0;border:2.5px solid var(--line)}
+.theme.on{border-color:var(--g)}
+.plan{border:2px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:#fff;position:relative}
+.plan.on{border-color:var(--g);background:var(--gl)}
+.tag{position:absolute;right:12px;top:-11px;background:var(--g);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+.nt{background:#fffffff2;color:var(--ink);border-radius:22px;padding:14px;text-align:left;display:flex;gap:10px;margin-top:14px}
+.nt img{width:38px;height:38px;border-radius:9px;background:var(--gs);object-fit:contain}
+.nt b{font-size:12.5px;color:var(--grey);font-weight:500}.nt p{margin:3px 0 0;font-size:14.5px;line-height:1.5}
+.dlg{position:absolute;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:5}
+.dlg>div{background:#f5f5f7;border-radius:16px;width:270px;text-align:center;overflow:hidden}
+.dlg h4{margin:18px 12px 6px;font-size:15px}.dlg p{font-size:12px;color:#555;margin:0 12px 14px}
+.dlg .r{display:flex;border-top:1px solid #ccc}.dlg .r button{flex:1;padding:12px;border:0;background:none;font-size:16px;color:#2ea05a}
+.dlg .r button:first-child{color:#888;border-right:1px solid #ccc}
+.note{font-size:12px;color:var(--grey);text-align:center;margin-top:10px}
+.srcv{font-size:11px;color:#8a7a2a;background:#fff7d6;border:1px solid #e8d58a;border-radius:10px;padding:6px 10px;margin-top:16px;text-align:center;line-height:1.5}
+.streakn{font-size:88px;font-weight:200;text-align:center;margin:6px 0}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:74px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:4}
+.tabs div{flex:1;text-align:center;padding-top:10px;font-size:11px;color:var(--grey)}
+.tabs div b{display:block;font-size:21px;font-weight:400;margin-bottom:2px}
+.tabs div.on{color:var(--g)}
+.goal{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}
+.goal .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--g);flex:none}
+.hbar{padding:12px 16px 4px;display:flex;align-items:center;gap:10px}
+.hbar .sp{flex:1}
+</style></head><body><div id="app"><div class="banner" id="bn"></div><div class="top" id="top"></div><div id="scr"></div></div>
+<script>
+let L=(new URLSearchParams(location.search).get('lang'))||'ja',pts=0,step=0,S={};
+const $=s=>document.querySelector(s);
+const tx=(a,b)=>L==='ja'?a:b;
+const M=n=>`img/${n}.png`;
+function tb(p){$('#top').innerHTML=`<div class="bar"><i style="width:${p}%"></i></div><span class="pts">★ ${pts}</span><button class="lang" onclick="L=L==='ja'?'en':'ja';render()">${L==='ja'?'EN':'日本語'}</button>`}
+function scr(h){$('#scr').innerHTML=h}
+function btn(label,fn,sec){return `<button class="btn ${sec?'sec':''}" id="nb" onclick="${fn}">${label}</button>`}
+function go(n){step=n;render()}
+function add(n){pts+=n}
+function bub(t){return `<div class="bub"><img src="${M('happy')}"><div>${t}</div></div>`}
+function srcv(t){return ``}
+function nx(){let n=step+1;while(SC[n]&&SC[n].cond&&!SC[n].cond())n++;go(n)}
+function done(p){add(p||10);nx()}
+function Q(c){tb(c.p);
+ const opts=c.opts.map(o=>`<span class="chip" data-v="${o[0]}" onclick="sel(this,${c.multi?1:0})">${tx(o[1],o[2])}</span>`).join('');
+ scr(`<div class="disc" style="width:96px;height:96px"><img class="mas" src="${M(c.mas||'happy')}" height="76"></div><h1 style="font-size:22px">${c.q}</h1>${c.sub?`<p class="sub">${c.sub}</p>`:''}<div class="chips" style="justify-content:center">${opts}</div><div id="fb"></div>`+srcv(c.src)+btn(c.btn||tx('つぎへ','Next'),'done(10)'));
+ window._c=c;$('#nb').disabled=!c.skip;}
+function sel(e,multi){const c=window._c;const box=e.parentNode;if(!multi)box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));e.classList.toggle('on',multi?!e.classList.contains('on'):true);
+ const vals=[...box.querySelectorAll('.chip.on')].map(x=>x.dataset.v);S[c.key]=multi?vals:vals[0];$('#nb').disabled=vals.length===0&&!c.skip;
+ if(c.fbf&&vals.length){$('#fb').innerHTML=`<div class="rew" style="padding:10px;margin-top:6px"><small>${tx('アニッチャより','From Anicca')}</small><p style="font-size:15px;margin:4px 0 0">${c.fbf(multi?e.dataset.v:vals[0])}</p></div>`}}
+function IN(c){window._c=c;tb(c.p);scr(`<div class="disc" style="width:96px;height:96px"><img class="mas" src="${M('happy')}" height="76"></div><h1 style="font-size:22px">${c.q}</h1><p class="sub">${c.sub||''}</p><div class="card"><input id="ti" style="width:100%;border:0;font-size:17px;outline:0" placeholder="${c.ph}"></div>`+srcv(c.src)+btn(tx('つぎへ','Next'),'') );
+ $('#nb').setAttribute('onclick',`S.${c.key}=($('#ti').value||'').trim()||undefined;done(10)`)}
+const SRC={F:n=>tx('写した元: Finch 画面'+n+'(Revyl Atlas、原文どおり)','Copied from: Finch screen '+n+' (Revyl Atlas, verbatim)'),
+D:n=>tx('写した元: Duolingo '+n+'(screenrove実測、原文どおり)','Copied from: Duolingo '+n+' (screenrove, verbatim)'),
+A:n=>tx('写した元: I Am '+n+'(screensdesign。文言は型踏襲=仮説)','Copied from: I Am '+n+' (screensdesign. Wording follows the pattern = hypothesis)')};
+const SC=[
+{t:'sp',src:"写した元: I Am ch2 Welcome(screensdesign: 上にイラスト、社会的証明、星レーティング、Get startedボタン)",r:()=>{scr(`<div class="disc" style="width:180px;height:180px"><img class="mas" src="${M('canonical')}" height="144"></div><h1>${tx('毎日30秒。<br>あなたの分身が育つ','30 seconds a day.<br>Your twin grows')}</h1><p class="note" style="font-size:15px;margin-top:10px">★★★★★<br>${tx('「朝が楽になった」— 利用者の声','"Mornings got easier" - a user')}</p>`+srcv(tx('写した元: I Am ch2 Welcome(screensdesign、型どおり。数字・声は例=仮説)','Copied from: I Am ch2 Welcome (screensdesign, same structure; proof text is placeholder)'))+btn(tx('はじめる','Get started'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('ログイン','I already have an account')}</button>`)}},
+{t:'sp',src:"写した元: Headspace オンボーディング step4 Create an account(uilane実画面)",r:()=>{scr(`<div class="disc" style="width:140px;height:140px"><img class="mas" src="${M('happy')}" height="112"></div><h1 style="font-size:22px">${tx('アカウントを作ろう','Create your account')}</h1><p class="sub">${tx('ツインの育ちを保存するために使います','So we can save your twin')}</p><div style="margin-top:18px"><button class="btn" style="position:static;width:100%;margin-bottom:10px;background:#1e222c" onclick="done(10)">${tx('Appleで続ける','Continue with Apple')}</button><button class="btn sec" style="position:static;width:100%;margin-bottom:10px" onclick="done(10)">${tx('Googleで続ける','Continue with Google')}</button><button class="btn sec" style="position:static;width:100%" onclick="done(10)">${tx('メールで続ける','Continue with email')}</button></div><p class="note" style="margin-top:14px;cursor:pointer" onclick="nx()">${tx('あとで','Skip for now')}</p>`+srcv("写した元: Headspace step4(uilane)")+``)} },
+{t:'in',key:'name',q:tx('あなたの名前は?','What is your name?'),sub:tx('アニッチャがこう呼びます','Anicca will call you this'),ph:tx('名前','Name'),src:SRC.F('s11')},
+{t:'q',key:'daily',q:tx('1日の目標は?','What is your daily goal?'),o:[['5',tx('1日5分 · カジュアル','5 min / day · Casual'),'5 min / day · Casual'],['10',tx('1日10分 · レギュラー','10 min / day · Regular'),'10 min / day · Regular'],['15',tx('1日15分 · シリアス','15 min / day · Serious'),'15 min / day · Serious'],['20',tx('1日20分 · インテンス','20 min / day · Intense'),'20 min / day · Intense']],fbf:v=>tx({5:'毎日ひとこと、話せたらうれしいな',10:'1日10分で、1週間後にはわたしがぐんと育つよ!',15:'本気だね。いっしょにやろう!',20:'すごい気合い! 負けないよ'}[v],{5:'Even one word a day would make me happy',10:'10 minutes a day and I will grow a lot in your first week!',15:'You are serious. Let us do it!',20:'So intense! I will keep up'}[v]),src:SRC.D('q7 1日の目標')+tx(' ※返事の文面は仮説',' (reply wording is hypothesis)')},
+{t:'q',key:'age',q:tx('何歳ですか?','How old are you?'),sub:tx('あなたに合わせるために使います','This helps us personalize'),o:[['u18','18歳未満','Under 18'],['18','18-24','18-24'],['25','25-34','25-34'],['35','35-44','35-44'],['45','45-54','45-54'],['55','55+','55+']],src:SRC.F('s18')+tx(' ※35以降の区分は仮説',' (brackets past 34 are hypothesis)')},
+{t:'q',key:'gender',q:tx('性別は?','What\'s your gender?'),o:[['m','男性','Male'],['f','女性','Female'],['nb','ノンバイナリー','Non-binary'],['x','答えない','Prefer not to answer']],src:SRC.F('s19')},
+{t:'q',key:'sleep',q:tx('ふだん、夜どれくらい眠る?','How long do you usually sleep at night?'),o:[['5','5時間未満','Less than 5 hours'],['57','5-7時間','5-7 hours'],['79','7-9時間','7-9 hours'],['9','9時間より多い','More than 9 hours']],src:SRC.F('s21')},
+{t:'q',key:'morning',q:tx('布団から出るのは、どれくらい簡単?','How easy is it for you to get out of bed?'),o:[['e','とても簡単','Very easy'],['m','ときどき簡単','Sometimes easy'],['h','つらい','Hard struggle']],src:SRC.F('s22')},
+{t:'q',key:'mood',q:tx('いまの気分は?','How is your mood right now?'),o:[['2','とても良い','Very good'],['1','良い','Good'],['0','ふつう','Okay'],['m1','悪い','Bad'],['m2','とても悪い','Very bad']],src:SRC.A('ch18 いまの気分')},
+{t:'q',key:'moodr',multi:true,q:tx('その気分の理由は?','What is the reason for that mood?'),sub:tx('いくつでも','Pick any'),o:[['sle','睡眠','Sleep'],['wor','仕事','Work'],['rel','人間関係','Relationships'],['bod','体調','Health'],['wea','天気','Weather'],['oth','ほか','Other']],src:SRC.A('ch19 理由')},
+{t:'in',key:'goal',q:tx('いま、いちばん叶えたいことは?','What is your main goal right now?'),sub:tx('空のままでもOK','Optional'),ph:tx('たとえば: 朝、ちゃんと起きたい','e.g. wake up on time'),src:SRC.A('ch23 目標の入力')},
+{t:'sp',src:SRC.F('s16'),r:()=>{scr(`<div class="disc" style="width:140px;height:140px"><img class="mas" src="${M('happy')}" height="112"></div><h1 style="font-size:22px">${tx('アニッチャから<br>リマインドを受け取ろう','Get reminders<br>from Anicca')}</h1><div class="nt"><img src="${M('happy')}"><div><b>${tx('アニッチャ · いま','Anicca · now')}</b><p>${tx('今夜は、ちょっと話さない?','How about a short chat tonight?')}</p></div></div>`+srcv(SRC.F('s16'))+btn(tx('通知をオンにする','Turn on notifications'),'dlg()')+`<button class="btn sec" style="bottom:90px" onclick="S.notif='later';nx()">${tx('あとで','Maybe later')}</button>`)}},
+{t:'sp',src:SRC.F('s34'),r:()=>{pw1()}},
+{t:'sp',src:SRC.F('s35'),r:()=>{pw2()}},
+{t:'sp',src:SRC.F('s36'),r:()=>{pw3()}},
+{t:'sp',src:SRC.F('s37'),r:()=>{pw4()}},
+{t:'sp',src:"写した元: Finch s45(Revyl) + 単一チャット1画面(オーナー指示23:27/23:41)",r:()=>{tb(100);scr(`
+<div style="display:flex;align-items:center;gap:10px;padding:2px 0 10px"><span style="font-size:20px">&#9776;</span><span style="flex:1"></span><b><svg width="14" height="14" viewBox="0 0 24 24" fill="#e8590c" style="vertical-align:-2px"><path d="M12 1.5c.8 4.2-3.6 5.3-3.6 10a5.6 5.6 0 0 0 11.2 0c0-2.1-1-3.4-2-4.4-.7 1.9-1.9 2.1-2 .1-.1-2.2-1.3-4.4-3.6-5.7z"/></svg> 1</b></div>
+<div style="overflow-y:auto;flex:1;padding-bottom:76px">
+<div class="bub"><img src="${M('happy')}"><div>${tx('はじめまして、'+(S.name||'')+'! わたしがアニッチャだよ。ここがホーム。話したいときは、いつでもここに来てね','Hi '+(S.name||'')+'! I am Anicca. This is home. Come talk here anytime')}</div></div>
+<div class="aff card" style="background:linear-gradient(160deg,#34558b,#7aa1d2);color:#fff;border:0;margin:10px 0"><small style="opacity:.8">${tx('今日のひとこと','Word of the day')}</small><p style="margin:6px 0 0;font-size:15.5px;line-height:1.5">${tx('はじめましての日。よく来てくれたね。','Day one. So glad you came.')}</p></div>
+<div class="card" style="margin:10px 0"><small style="color:var(--grey)">${tx('今日のゴール','Today')}</small><div class="goal" style="margin-top:8px"><span class="ck"></span>${tx('布団から出る','Get out of bed')}</div><div class="goal"><span class="ck"></span>${tx('水を飲む','Drink water')}</div></div>
+<div class="card" style="margin:10px 0"><small style="color:var(--grey)">${tx('ツインが学んだこと','What your twin learned')}</small><p style="font-size:14px;margin:6px 0 0;line-height:1.7">${tx('・目標: ','&middot; Goal: ')}${S.goal||tx('まだひみつ','a secret for now')}<br>${tx('・ねむり: ','&middot; Sleep: ')}${tx({'5':'5時間未満','57':'5-7時間','79':'7-9時間','9':'9時間より多い'}[S.sleep]||'--',{'5':'Under 5 hours','57':'5-7 hours','79':'7-9 hours','9':'More than 9 hours'}[S.sleep]||'--')}</p></div>
+<div style="text-align:center;margin:14px 0"><img src="${M('canonical')}" height="140"></div>
+</div>
+<div style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px"><div class="card" style="flex:1;padding:12px 16px;color:var(--grey);font-size:14.5px">${tx('アニッチャに返事を書く','Message Anicca')}</div><div style="width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px">&#8593;</div></div>
+`)}},
+];
+function pick(e){document.querySelectorAll('.theme').forEach(x=>x.classList.remove('on'));e.classList.add('on')}
+function dlg(){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div><h4>${tx('「アニッチャ」から通知を送ります','"Anicca" would like to send notifications')}</h4><p>${tx('','(mock of the standard iOS dialog)')}</p><div class="r"><button onclick="S.notif='no';this.closest(\'.dlg\').remove();nx()">${tx('許可しない','Don\'t allow')}</button><button onclick="S.notif=\'yes\';this.closest(\'.dlg\').remove();nx()"><b>${tx('許可','Allow')}</b></button></div></div>`;$('#app').appendChild(d)}
+function pwHead(t,s){return `<p class="note" style="margin:14px 0 0">${s}</p><h1 style="font-size:22px">${t}</h1>`}
+function pw1(){scr(`<div class="disc" style="width:120px;height:120px"><img class="mas" src="${M('happy')}" height="96"></div>`+pwHead(tx('Plusを7日間無料で試す','Try Anicca Plus for 7 days free'),tx('アニッチャは無料で使えます','Anicca is free to use'))+srcv(SRC.F('s34'))+btn(tx('無料オファーを見る','See my FREE offer'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('いまはスキップ','Skip')}</button>`)}
+function pw2(){scr(`<div class="disc" style="width:120px;height:120px"><img class="mas" src="${M('canonical')}" height="96"></div>`+pwHead(tx('終了の2日前にお知らせします','We\'ll send a reminder 2 days before trial ends'),tx('いつでも解約できます','Free to cancel anytime'))+srcv(SRC.F('s35'))+btn(tx('無料オファーを見る','See my FREE offer'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('いまはスキップ','Skip')}</button>`)}
+function pw3(){scr(`<div class="disc" style="width:120px;height:120px"><img class="mas" src="${M('excited')}" height="96"></div>`+pwHead(tx('無料トライアル開始で50%オフ','50% OFF when you start free trial'),tx('1回限りのオファー!','One-time offer!'))+srcv(SRC.F('s36'))+btn(tx('オファー詳細を見る','See FREE offer details'),'nx()')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('いまはスキップ','Skip')}</button>`)}
+function pw4(){scr(pwHead(tx('7日間無料トライアルを開始','Start your 7-day FREE trial'),'')+`<div class="card"><small>✓ ${tx('1回限りのオファー適用済み','One-time offer applied')}</small><div style="margin:10px 0"><b>${tx('今日','Today')}</b>: ${tx('すぐ使える','instant access')}<br><b>${tx('5日目','Day 5')}</b>: ${tx('終了のお知らせ','ending reminder')}<br><b>${tx('7日目','Day 7')}</b>: ${tx('課金開始','charge')}</div><div class="plan on" style="margin:6px 0"><b>${tx('年額','Yearly')}</b> <s>$69.99</s> <b>$34.99</b>${tx('/年','/yr (example)')}</div></div>`+srcv(SRC.F('s37'))+btn(tx('無料トライアルを開始','Start my free trial now'),'done(10)')+`<button class="btn sec" style="bottom:90px" onclick="nx()">${tx('この1回限りのオファーをスキップ','Skip this one-time offer')}</button>`)}
+const steps=SC.map((c,i)=>()=>{const pct=Math.round(i/(SC.length-1)*100);
+ if(c.t==='sp'){tb(pct);c.r();return}
+ if(c.t==='q'){Q({p:pct,mas:c.mas,q:c.q,sub:c.sub||'',opts:c.o,multi:c.multi,key:c.key,skip:c.skip,fbf:c.fbf,btn:c.btn,src:c.src});return}
+ if(c.t==='in'){IN({p:pct,q:c.q,sub:c.sub,ph:c.ph,key:c.key,src:c.src});return}});
+function render(){$('#bn').textContent=tx('モックv13(実機のアプリではありません)· 課金・送信なし · 質問と選択肢はFinch/I Am/Duolingoの実画面どおり','Mock v13 (not the real app) · no charges · wording copied from Finch/I Am/Duolingo');document.documentElement.lang=L;steps[step]()}
+go(0);
+</script></body></html>
