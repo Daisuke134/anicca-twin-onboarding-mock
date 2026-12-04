@@ -1,0 +1,98 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anicca onboarding mock</title>
+<style>
+:root{--g:#2ea05a;--gs:#3ab26c;--ink:#1e222c;--cream:#fdfaf4;--grey:#82869a;--line:#e4dfd4;--gl:#eef7f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e9e4d8;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100dvh;max-height:900px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;margin:auto;box-shadow:0 0 30px #0002}
+.banner{background:#1e222c;color:#fff;font-size:11px;text-align:center;padding:4px}
+.top{padding:10px 18px 0;display:flex;align-items:center;gap:10px;min-height:40px}
+.bar{flex:1;height:10px;background:#e8e4da;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .5s}
+.pts{font-weight:700;color:#d69614;font-size:15px;white-space:nowrap}
+.lang{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:3px 8px}
+#scr{flex:1;overflow-y:auto;padding:12px 20px 110px}
+.mas{display:block;margin:6px auto;object-fit:contain}
+.disc{border-radius:50%;background:var(--gs);display:flex;align-items:center;justify-content:center;margin:6px auto}
+h1{font-size:25px;line-height:1.35;text-align:center;margin:12px 0 6px;font-weight:600}
+.sub{text-align:center;color:var(--grey);font-size:14px;margin:0 0 14px}
+.btn{position:absolute;left:20px;right:20px;bottom:24px;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:17px;font-size:17px;width:calc(100% - 40px)}
+.btn.sec{background:#fff;color:var(--grey);border:1px solid var(--line)}
+.btn:disabled{opacity:.35}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--g);color:var(--g);background:#fff;border-radius:22px;padding:9px 16px;font-size:15px}
+.chip.on{background:var(--g);color:#fff}
+.two{display:flex;gap:12px;margin:14px 0}.two .opt{flex:1;border:2px solid var(--line);background:#fff;border-radius:20px;padding:34px 8px;text-align:center;font-size:17px}
+.two .opt.on{border-color:var(--g);background:var(--gl)}
+.bub{display:flex;gap:8px;margin:10px 0;align-items:flex-start;animation:pop .35s}
+.bub img{width:34px;height:34px;border-radius:50%;background:var(--gs);object-fit:contain;flex:none}
+.bub div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:11px 14px;font-size:15.5px;line-height:1.5;max-width:82%}
+.me{display:flex;justify-content:flex-end;margin:10px 0}.me div{background:var(--gs);color:#fff;border-radius:18px;padding:10px 14px;font-size:15.5px;max-width:80%}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.rew{border:2.5px solid var(--g);background:var(--gl);border-radius:20px;padding:16px;margin:14px 0}
+.rew small{color:var(--grey)}.rew p{font-size:17px;margin:6px 0 0}
+.star{position:absolute;color:#ffc43c;font-size:26px;animation:fl 2s infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(15deg)}}
+.scale{display:flex;justify-content:space-between;margin:14px 0}.scale span{width:54px;height:54px;border-radius:50%;border:2px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:20px;background:#fff}.scale span.on{background:var(--g);color:#fff}
+.in{display:flex;gap:8px;position:absolute;left:16px;right:16px;bottom:20px}.in input{flex:1;border:1.5px solid var(--line);border-radius:24px;padding:13px 16px;font-size:16px}.in button{width:48px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:18px}
+.plan{border:2px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:#fff;position:relative}.plan.on{border-color:var(--g);background:var(--gl)}
+.tag{position:absolute;right:12px;top:-11px;background:var(--g);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+.ck li{list-style:none;margin:8px 0;font-size:15px}.ck li:before{content:"✓ ";color:var(--g);font-weight:700}.ck{padding:0}
+.lock{height:100%;background:#2b3a4d;color:#fff;margin:-12px -20px -110px;padding:60px 20px;text-align:center}
+.lock .t{font-size:84px;font-weight:200}.nt{background:#fffffff2;color:var(--ink);border-radius:22px;padding:14px;text-align:left;margin-top:60px;display:flex;gap:10px;animation:pop .4s}
+.nt img{width:38px;height:38px;border-radius:9px;background:var(--gs)}.nt b{font-size:13px;color:var(--grey);font-weight:500}.nt p{margin:3px 0 0;font-size:15px;line-height:1.5}
+.dlg{position:absolute;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:5}.dlg>div{background:#f5f5f7;border-radius:16px;width:270px;text-align:center;overflow:hidden}.dlg h4{margin:18px 12px 6px;font-size:15px}.dlg p{font-size:12px;color:#555;margin:0 12px 14px}.dlg .r{display:flex;border-top:1px solid #ccc}.dlg .r button{flex:1;padding:12px;border:0;background:none;font-size:16px;color:#2ea05a}.dlg .r button:first-child{color:#888;border-right:1px solid #ccc}
+.note{font-size:12px;color:var(--grey);text-align:center;margin-top:8px}
+</style></head><body><div id="app"><div class="banner" id="bn"></div><div class="top" id="top"></div><div id="scr"></div></div>
+<script>
+let L='ja',pts=0,prog=0,step=0,S={};
+const $=s=>document.querySelector(s);
+const tx=(a,b)=>L==='ja'?a:b;
+const M=n=>`img/${n}.png`;
+function top(p){ $('#top').innerHTML=`<div class="bar"><i style="width:${p}%"></i></div><span class="pts">★ ${pts}</span><button class="lang" onclick="L=L==='ja'?'en':'ja';render()">${L==='ja'?'EN':'日本語'}</button>`}
+function scr(h){ $('#scr').innerHTML=h }
+function btn(label,fn,sec){ return `<button class="btn ${sec?'sec':''}" id="nb" onclick="${fn}">${label}</button>` }
+function go(n){step=n;render()}
+function add(n){pts+=n}
+function bub(t){return `<div class="bub"><img src="${M('happy')}"><div>${t}</div></div>`}
+function me(t){return `<div class="me"><div>${t}</div></div>`}
+const steps=[
+// 0 welcome
+()=>{top(0);scr(`<div class="disc" style="width:210px;height:210px"><img class="mas" src="${M('canonical')}" height="170"></div><h1>${tx('あなたのデジタルツインを、<br>会話で育てます。','Grow your digital twin<br>by chatting.')}</h1><p class="sub">${tx('アニッチャと話すほど、あなたに合ってきます。<br>約5分、答えるたびに★がたまります。','The more you talk with Anicca, the better it fits you.<br>About 5 minutes. Every answer earns a ★.')}</p>`+btn(tx('はじめる','Start'),'go(1)'))},
+// 1 name
+()=>{top(8);scr(`<div class="disc" style="width:110px;height:110px"><img class="mas" src="${M('happy')}" height="86"></div>`+bub(tx('はじめまして、アニッチャです。<br>なんて呼んだらいい?','Hi, I am Anicca.<br>What should I call you?'))+`<div class="chips">${['だいすけ','Daisuke','ニックネーム'].map((x,i)=>`<span class="chip" onclick="S.name='${x}';this.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on');$('#nb').disabled=false">${x}</span>`).join('')}</div><p class="note">${tx('名前を入れると、★+10','Tell me your name: ★+10')}</p>`+btn(tx('つぎへ','Next'),'add(10);go(2)'));$('#nb').disabled=true},
+// 2 this or that
+()=>{top(18);scr(`<div class="disc" style="width:110px;height:110px"><img class="mas" src="${M('excited')}" height="86"></div><h1 style="font-size:21px">${tx('つらい夜、どっち?','Hard night: which one?')}</h1><p class="sub">${tx('直感でポンと選んでね','Go with your gut')}</p><div class="two"><div class="opt" onclick="pick(this,'scroll')">${tx('スマホを<br>だらだら見る','Scroll my<br>phone')}</div><div class="opt" onclick="pick(this,'think')">${tx('ひとりで<br>考え込む','Think it<br>over alone')}</div></div><div id="rx"></div>`+btn(tx('つぎへ','Next'),'add(10);go(3)'));$('#nb').disabled=true},
+// 3 mood
+()=>{top(30);scr(bub(tx('いまの気分は、どのあたり?','Where is your mood right now?'))+`<div class="card"><div class="scale">${[1,2,3,4,5].map(n=>`<span onclick="mood(${n},this)">${n}</span>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--grey)"><span>${tx('どんより','Gloomy')}</span><span>${tx('いい感じ','Great')}</span></div></div><div id="rx"></div>`+btn(tx('つぎへ','Next'),'add(10);go(4)'));$('#nb').disabled=true},
+// 4 deep dive 1 (chat)
+()=>{top(42);chat1()},
+// 5 reward
+()=>{top(55);scr(`<span class="star" style="left:30px;top:20px">★</span><span class="star" style="right:40px;top:50px">★</span><span class="star" style="left:80px;top:300px">★</span><div class="disc" style="width:200px;height:200px"><img class="mas" src="${M('excited')}" height="160"></div><h1>${tx('ツイン 30%!<br>ひとつ見えたよ','Twin 30%!<br>I can see one thing')}</h1><div class="rew"><small>${tx('ごほうび: はじめての発見','Reward: your first insight')}</small><p>${S.ctx==='alone'?tx('ひとりでいるとき、夜につらさが大きくなりやすいみたい。','You seem to feel heavier at night when you are alone.'):tx('だれかの言葉のあと、夜につらさが大きくなりやすいみたい。','You seem to feel heavier at night after someone\'s words.')}</p></div><div class="chips"><span class="chip">★ +50</span><span class="chip">${tx('れんぞく 1日','1-day streak')}</span><span class="chip">${tx('新しい表情','New face')}</span></div>`+btn(tx('つづける','Continue'),'add(50);go(6)'))},
+// 6 values
+()=>{top(66);scr(bub(tx('大切にしたいことは?(いくつでも)','What matters to you? (any number)'))+`<div class="chips">${tx(['家族','健康','成長','お金の安心','自由','つながり','創る','静けさ'],['Family','Health','Growth','Money safety','Freedom','Connection','Creating','Calm']).map(x=>`<span class="chip" onclick="this.classList.toggle('on')">${x}</span>`).join('')}</div>`+bub(tx('こうなりたい自分を、ひとことで。','And the person you want to be, in one line.'))+`<div class="card"><input id="ideal" style="width:100%;border:0;font-size:16px;outline:0" placeholder="${tx('夜はちゃんと休めて、人にやさしい人','Someone who rests well and is kind')}"></div><p class="note">${tx('空のままでもOK','You can leave it empty')}</p>`+btn(tx('つぎへ','Next'),'add(10);go(7)'))},
+// 7 rhythm
+()=>{top(76);scr(bub(tx('いちばんつらくなる時間は?','Which hours are hardest?'))+`<div class="chips">${tx(['朝','昼','夕方','夜','夜中'],['Morning','Noon','Evening','Night','Late night']).map(x=>`<span class="chip" onclick="this.classList.toggle('on')">${x}</span>`).join('')}</div>`+bub(tx('そんな日、いつもどうしてる?','What do you usually do then?'))+`<div class="chips">${tx(['スマホを見る','食べる','歩く','連絡する','ひとりで耐える'],['Scroll','Eat','Walk','Reach out','Endure alone']).map(x=>`<span class="chip" onclick="this.classList.toggle('on')">${x}</span>`).join('')}</div>`+btn(tx('つぎへ','Next'),'add(10);go(8)'))},
+// 8 readback
+()=>{top(88);scr(bub(tx('ここまでで、あなたはこんな人に見えます。','From what you told me, here is how you look.'))+`<div class="card" style="margin-left:42px">${[[tx('引き金','Trigger'),tx('夜、'+(S.ctx==='alone'?'ひとりのとき':'言われたあと'),'Night, '+(S.ctx==='alone'?'when alone':'after words'))],[tx('からだ','Body'),(S.body||tx('眠れない','Can\'t sleep'))],[tx('対処','Coping'),(S.pick==='think'?tx('ひとりで考え込む','Think alone'):tx('スマホを見る','Scroll'))],[tx('いまの気分','Mood now'),(S.mood||3)+' / 5']].map(r=>`<div style="margin:8px 0"><div style="font-size:12px;color:var(--grey)">${r[0]}</div><div style="font-size:16px">${r[1]}</div></div>`).join('')}</div><div class="chips" style="margin-left:42px"><span class="chip on">${tx('そのとおり','That\'s me')}</span><span class="chip">${tx('少しちがう','Not quite')}</span></div><p class="note">${tx('直したい所は1行ずつ直せます。直すと★+20','Fix any line. Fixing earns ★+20')}</p>`+btn(tx('ツインを完成させる','Finish my twin'),'add(20);go(9)'))},
+// 9 paywall
+()=>{top(100);scr(`<div class="disc" style="width:120px;height:120px"><img class="mas" src="${M('excited')}" height="94"></div><h1 style="font-size:22px">${tx('あなたのツインが<br>できあがりました','Your twin<br>is ready')}</h1><ul class="ck">${tx(['毎日、あなたに合った声かけ','つらい日の介入(通知とチャット)','ツインが先に試して、ベストだけ届ける'],['Daily check-ins that fit you','Interventions on hard days','Your twin tries first, you get the best']).map(x=>`<li>${x}</li>`).join('')}</ul><div class="plan on"><span class="tag">${tx('いちばん人気','Most popular')}</span><b>${tx('年間','Yearly')}</b><div style="color:var(--grey);font-size:14px">${tx('$59.99 / 年(例)· 7日間無料(例)','$59.99 / year (example) · 7 days free (example)')}</div></div><div class="plan"><b>${tx('月額','Monthly')}</b><div style="color:var(--grey);font-size:14px">$9.99 / ${tx('月(例)','month (example)')}</div></div><p class="note">${tx('モック: ここでは課金されません。価格・無料期間は例です。','Mock: nothing is charged. Price and trial are examples.')}<br>${tx('無料期間の終了前にお知らせ · いつでも解約','Reminder before trial ends · Cancel anytime')}</p>`+btn(tx('7日間無料ではじめる','Start 7 days free'),'go(10)'))},
+// 10 chat home + notif ask
+()=>{top(100);$('#top').innerHTML=`<div style="flex:1;text-align:center;font-weight:600">Anicca · ${tx('ツイン 46%','Twin 46%')}</div><span class="pts">★ ${pts}</span>`;scr(`<div class="disc" style="width:96px;height:96px"><img class="mas" src="${M('happy')}" height="76"></div>`+bub(tx(`ようこそ、${S.name||'あなた'}さん。ここからは、ここで話そうね。`,`Welcome, ${S.name||'friend'}. From here, we talk right here.`))+bub(tx('つらい日に、そっと声をかけてもいい?<br>通知を許可してね。','May I check in softly on hard days?<br>Please allow notifications.'))+`<div class="chips" style="margin-left:42px"><span class="chip" onclick="dlg()">${tx('いいよ','Sure')}</span><span class="chip" onclick="go(11)">${tx('あとで決める','Decide later')}</span></div>`)},
+// 11 time passes -> lock
+()=>{$('#top').innerHTML='';scr(`<div class="lock"><div style="font-size:14px;opacity:.7">${tx('その夜 ','That night')}</div><div class="t">22:00</div><div class="nt" onclick="go(12)"><img src="${M('happy')}"><div><b>${tx('アニッチャ · いま','Anicca · now')}</b><p>${NT()}</p></div></div><p style="margin-top:30px;font-size:14px;opacity:.8">${tx('通知をタップしてください','Tap the notification')}</p></div>`)},
+// 12 chat from notif
+()=>{$('#top').innerHTML=`<div style="flex:1;text-align:center;font-weight:600">Anicca · ${tx('ツイン 46%','Twin 46%')}</div><span class="pts">★ ${pts}</span>`;scr(`<div class="note" style="margin:0 0 4px">${tx('通知から開きました 22:00','Opened from notification 10:00 PM')}</div>`+bub(NT())+`<div class="chips" style="margin-left:42px"><span class="chip" onclick="breath()">${tx('やってみる','Try it')}</span><span class="chip">${tx('いまは無理','Not now')}</span></div><div id="more"></div><div class="rew" style="margin-top:18px"><small>${tx('通知の文面 = この最初の発言(同一)','Notification text = this first line (identical)')}</small></div>`)}
+];
+function NT(){return tx('今夜はもう、がんばらなくていいよ。<br>1分だけ、息をゆるめてみない?','You can stop pushing tonight.<br>Want to ease your breath for one minute?')}
+function pick(e,v){S.pick=v;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));e.classList.add('on');$('#rx').innerHTML=bub(tx('わかる、それ多いよ。つぎは気分を教えて。','I get it, a lot of people do. Next, your mood.'));$('#nb').disabled=false}
+function mood(n,e){S.mood=n;document.querySelectorAll('.scale span').forEach(o=>o.classList.remove('on'));e.classList.add('on');$('#rx').innerHTML=bub(tx('教えてくれて、ありがとう。それだけで十分えらいよ。','Thanks for telling me. That alone is plenty.'));$('#nb').disabled=false}
+function chat1(){S.ctx=S.ctx||'';scr(bub(tx('いま、いちばん重たいことは?','What feels heaviest right now?'))+`<div class="chips" style="margin-left:42px">${tx(['仕事が終わらない','人間関係','将来が不安','なんとなく'],['Work never ends','Relationships','Worried about the future','Just a feeling']).map(x=>`<span class="chip" onclick="ans1('${x}')">${x}</span>`).join('')}</div><div id="c2"></div><div class="in"><input id="ti" placeholder="${tx('自分の言葉でもOK','Or in your own words')}" onkeydown="if(event.key==='Enter')ans1(this.value)"><button onclick="ans1($('#ti').value)">➤</button></div>`)}
+function ans1(t){if(!t)return;add(10);$('#scr').innerHTML+='';const c=$('#c2');c.innerHTML=me(t)+bub(tx('そのとき、体はどうなってる?','What happens in your body then?'))+`<div class="chips" style="margin-left:42px">${tx(['肩がこる','眠れない','動悸','食べない'],['Tight shoulders','Can\'t sleep','Racing heart','No appetite']).map(x=>`<span class="chip" onclick="ans2('${x}')">${x}</span>`).join('')}</div><div id="c3"></div>`;c.scrollIntoView({behavior:'smooth',block:'end'})}
+function ans2(t){S.body=t;add(10);const c=$('#c3');c.innerHTML=me(t)+bub(tx('それは、だれかの言葉のあと? ひとりのとき?','After someone\'s words, or when alone?'))+`<div class="chips" style="margin-left:42px"><span class="chip" onclick="ans3('words')">${tx('言われたあと','After words')}</span><span class="chip" onclick="ans3('alone')">${tx('ひとりのとき','When alone')}</span></div><div id="c4"></div><div class="rew" style="padding:10px"><small>${tx('深さ ★★☆ あと1問で引き金が見えます','Depth ★★☆ one more to find your trigger')}</small></div>`;c.scrollIntoView({behavior:'smooth',block:'end'})}
+function ans3(v){S.ctx=v;add(10);$('#c4').innerHTML=me(v==='alone'?tx('ひとりのとき','When alone'):tx('言われたあと','After words'))+bub(tx('話してくれてありがとう。見えてきたよ。','Thank you for telling me. I can see it now.'))+`<button class="btn" onclick="go(5)">${tx('ごほうびを見る','See my reward')}</button>`;$('#c4').scrollIntoView({behavior:'smooth',block:'end'})}
+function dlg(){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div><h4>${tx('「アニッチャ」から通知を送ります','"Anicca" would like to send notifications')}</h4><p>${tx('(iOS標準ダイアログのモック)','(mock of the standard iOS dialog)')}</p><div class="r"><button onclick="this.closest('.dlg').remove();go(11)">${tx('許可しない','Don\'t allow')}</button><button onclick="this.closest('.dlg').remove();go(11)"><b>${tx('許可','Allow')}</b></button></div></div>`;$('#app').appendChild(d)}
+function breath(){$('#more').innerHTML=me(tx('やってみる','Try it'))+bub(tx('いいね。4秒吸って、6秒でゆっくり吐こう。いっしょに数えるよ。<br>1…2…3…4…','Nice. In for 4, slowly out for 6. I will count with you.<br>1…2…3…4…'))+bub(tx('おつかれさま。ところで、メールと予定をつなぐと、忙しい日に先回りして声をかけられるよ。つなぐ?','Well done. By the way, if you connect your mail and calendar, I can reach out ahead of busy days. Connect?'))+`<div class="card" style="margin-left:42px"><b>${tx('グーグルカレンダー','Google Calendar')}</b><div style="font-size:13px;color:var(--grey)">${tx('読む: 予定の日時とタイトル / しない: 作成・変更・削除','Reads: event times and titles / Never: create, edit, delete')}</div><b style="display:block;margin-top:10px">${tx('ジーメール','Gmail')}</b><div style="font-size:13px;color:var(--grey)">${tx('読む: 件名・送信者・日時 / しない: 送信・削除','Reads: subject, sender, date / Never: send, delete')}</div><div class="chips"><span class="chip on">${tx('つなぐ','Connect')}</span><span class="chip">${tx('いまはいい','Not now')}</span></div><div style="font-size:12px;color:var(--grey)">${tx('いつでも解除でき、解除でデータも消えます。(モック)','Disconnect anytime; disconnecting deletes the data. (mock)')}</div></div>`;$('#more').scrollIntoView({behavior:'smooth',block:'end'})}
+function render(){ $('#bn').textContent=tx('モック(実機のアプリではありません)· 課金・送信なし','MOCK (not the real app) · no charges, nothing sent'); document.documentElement.lang=L; steps[step]() }
+render();
+</script></body></html>
